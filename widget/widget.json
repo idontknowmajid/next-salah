@@ -1,0 +1,32 @@
+{
+ "skill": "f578aba9.3ad66342",
+ "harness": "1.1",
+ "name": "Next Salah",
+ "prompt": "A minimalistic iPhone lock screen widget with today's Islamic prayer times (Sunni, in a setting), so I never have to google Asr time in any city. Show the 5 prayer start times, no qaza times, readable very fast on the lock screen. City automatic. Based on Umm al-Qura, Makkah, with Hanafi Asr. The line above the clock shows the next prayer and its time. Simple to read, not a lot of data: like the plain list of names and times in Google's prayer times result, but better. On the lock screen it looks like Apple's own World Clock widget: 3 even lines, very minimalistic and smart. City name on top, no date or day. Three looks to choose from: one list, times first, five across.",
+ "look": {
+  "level": 1,
+  "style": "Timetable card",
+  "idea": "Which prayer is next and when it starts",
+  "hero": "The next prayer and its start time",
+  "archetype": "color-coded list",
+  "palette": "white or near-black ground, ink text, one deep green band",
+  "type": "default, next row bold"
+ },
+ "hosts": [],
+ "location": true,
+ "input": true,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  }
+ ]
+}
