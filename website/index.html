@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Salah</title>
+<meta name="description" content="A free iPhone Lock Screen widget that shows the next prayer and its time. Runs in the Claude app.">
+<meta property="og:title" content="Next Salah">
+<meta property="og:description" content="The next prayer and its time, on your iPhone Lock Screen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://next-salah.pages.dev/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://next-salah.pages.dev/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B6B4F'/><circle cx='16' cy='19' r='6' fill='white'/><path d='M4 25h24' stroke='white' stroke-width='2'/></svg>">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101413);--ink:light-dark(#14181a,#f0f4f2);--soft:light-dark(#4c5653,#b3bdb9);--green:light-dark(#0b6b4f,#5cc9a0);--band:light-dark(#e2f1eb,#1d3a30);--deep:#0a4a38}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+h1,h2{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:14px 0 0;max-width:60ch}a{color:inherit}
+.hero{background:var(--deep);color:#fff;padding-top:22px;padding-bottom:0;overflow:hidden}
+nav{display:flex;gap:22px;align-items:center;font-weight:600}nav b{margin-right:auto;font-size:19px}nav a{text-decoration:none;padding:10px 0}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:32px}
+.top p{font-size:19px;color:#d8ebe3}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+button,.btn,select{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:48px;border-radius:12px;border:0;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.main{background:#fff;color:#0a4a38}.ghost{background:#ffffff1f;color:#fff}
+:focus-visible{outline:3px solid #8fe0c0;outline-offset:3px}
+.phone{justify-self:center;width:min(330px,100%);height:440px;border:9px solid #0b0f0e;border-bottom:0;border-radius:52px 52px 0 0;background:linear-gradient(#17324d,#3b6f86 60%,#d99a6c);color:#fff;text-align:center;padding:54px 22px 0;position:relative}
+.phone::before{content:"";position:absolute;top:13px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#0b0f0e}
+#inline{font-weight:600;font-size:18px}#now{font-size:82px;font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#rect{margin:20px auto 0;width:186px;font-size:18px;line-height:1.35}
+#rect div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}#rect span:first-child,#rect div:first-child{font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.pick select,.pick button{background:var(--band);color:var(--ink);max-width:100%}
+.day{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+#sky{width:100%;height:auto;display:block}
+#sky text{font:600 15px -apple-system,system-ui,sans-serif;fill:var(--ink)}
+#list{list-style:none;margin:0;padding:0;font-size:20px}
+#list li{display:flex;justify-content:space-between;padding:11px 16px;border-radius:12px;font-variant-numeric:tabular-nums}
+#list b{font-weight:600}#list .on,#list .on b{background:var(--band);color:var(--green);font-weight:700}
+.small{font-size:15px;color:var(--soft)}
+.get{background:var(--band)}
+ol{padding-left:22px;margin:22px 0 0;max-width:62ch}li+li{margin-top:10px}#list li+li{margin-top:0}
+.get button,.solid{background:light-dark(#0b6b4f,#5cc9a0);color:light-dark(#fff,#0c1f18);}.get button{margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:28px}.facts h3{margin:0;font-size:20px}.facts p{margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
+.card{background:var(--bg);border-radius:28px;padding:20px 10px 14px}.card p{margin:0 16px 8px;color:var(--soft);font-size:15px}.card ul{list-style:none;margin:0;padding:0;font-size:20px}.card li{display:flex;justify-content:space-between;padding:9px 16px;border-radius:12px;font-variant-numeric:tabular-nums}.card li+li{margin:0}.card .on{background:var(--band);color:var(--green);font-weight:700}
+footer{background:var(--deep);color:#d8ebe3;font-size:15px}footer a{display:inline-block;padding:8px 16px 8px 0}
+@media(max-width:760px){.top,.day,.facts,.two{grid-template-columns:minmax(0,1fr)}.phone{height:390px}#sky text{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<nav><b>Next Salah</b><a href="#get">Get it</a><a href="https://github.com/idontknowmajid/next-salah">GitHub</a></nav>
+<div class="top"><div>
+<h1>The next prayer, on your Lock Screen</h1>
+<p>A free iPhone widget with the five prayer start times for wherever you are. Look at your phone and you know. No searching.</p>
+<div class="btns"><a class="btn main" href="#get">Get the widget</a><a class="btn ghost" href="#today">See today's times</a></div>
+</div>
+<div class="phone" role="img" aria-label="An iPhone Lock Screen with the next prayer above the clock and the next three prayers below it"><div id="inline">Next prayer</div><div id="now">–:–</div><div id="rect"></div></div>
+</div></div></header>
+
+<main>
+<section class="band" id="today"><div class="in">
+<h2>Today in <span id="place">Makkah</span></h2>
+<div class="pick">
+<select id="city" aria-label="City"></select>
+<select id="method" aria-label="Calculation method and Asr"></select>
+<button id="loc" type="button">Use my location</button>
+</div>
+<div class="day"><svg id="sky" viewBox="0 0 700 330" role="img" aria-label="The sun's height through the day, with each prayer marked"></svg><ul id="list"></ul></div>
+<p class="small" id="msg">This runs the widget's own calculation in your browser. Your location is not sent anywhere.</p>
+</div></section>
+
+<section class="band get" id="get"><div class="in">
+<div class="two"><div>
+<h2>Get it in one prompt</h2>
+<p>The widget runs inside the Claude app. You need an iPhone or iPad with iOS 26.4 or later and the newest Claude app.</p>
+<ol>
+<li>Copy the prompt. It holds the widget's full code.</li>
+<li>Paste it into a new chat in the Claude app and send it.</li>
+<li>Open the widget card, tap Review or Allow, and say yes to location.</li>
+<li>Touch and hold your Lock Screen, tap Customize, add "Widgets" from Claude, then choose Next Salah.</li>
+</ol>
+<button id="copy" type="button">Copy the prompt</button> <a class="btn" href="prompt.md">Read it first</a>
+</div><div class="card" role="img" aria-label="The large Home Screen widget with all five prayers"><p id="cplace"></p><ul id="clist"></ul></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Small on purpose</h2>
+<div class="facts">
+<div><h3>Only the times</h3><p>Fajr, Zuhr, Asr, Maghrib, Isha. No ads, no feed, no countdown.</p></div>
+<div><h3>Your method</h3><p>Makkah, Karachi, Muslim World League, Egypt or North America, each with Hanafi or Shafi Asr.</p></div>
+<div><h3>Worked out from the sun</h3><p>The widget calculates each time from your location and the date. It asks no prayer-time website.</p></div>
+</div>
+<p class="small" style="margin-top:32px">Calculated times can differ from your mosque's timetable by a few minutes. Where they differ, follow your mosque.</p>
+</div></section>
+<section class="band get" id="contact"><div class="in">
+<h2>Built by Mohd Majid</h2>
+<p>I build small, useful tools and websites like this one. If there is something you look up or repeat every day, tell me about it.</p>
+<div class="btns"><a class="btn solid" href="mailto:majid96964@gmail.com?subject=Project%20enquiry">Email me</a><a class="btn" href="https://github.com/idontknowmajid">See my other projects</a></div>
+<p class="small">majid96964@gmail.com</p>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:32px"><div class="in"><a href="https://github.com/idontknowmajid/next-salah">Source on GitHub</a><a href="https://github.com/idontknowmajid/next-salah/issues">Report a wrong time</a><br>Free under the MIT license. An independent project, not made or endorsed by Anthropic or Apple.</div></footer>
+
+<script src="engine.js"></script>
+<script>
+{
+const CITIES=[["Makkah",21.42,39.83,"Asia/Riyadh"],["Istanbul",41.01,28.98,"Europe/Istanbul"],["Cairo",30.04,31.24,"Africa/Cairo"],["Karachi",24.86,67.01,"Asia/Karachi"],["Delhi",28.61,77.21,"Asia/Kolkata"],["Dhaka",23.81,90.41,"Asia/Dhaka"],["Jakarta",-6.21,106.85,"Asia/Jakarta"],["Kuala Lumpur",3.14,101.69,"Asia/Kuala_Lumpur"],["Dubai",25.2,55.27,"Asia/Dubai"],["Lagos",6.52,3.38,"Africa/Lagos"],["London",51.51,-.13,"Europe/London"],["New York",40.71,-74.01,"America/New_York"],["Toronto",43.65,-79.38,"America/Toronto"]];
+const $=id=>document.getElementById(id),D=864e5;
+let place=CITIES[0];
+$("city").append(...CITIES.map((c,i)=>new Option(c[0],i)));
+$("method").append(...salah.CHOICES.map(c=>new Option(c,c)));
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+const draw=()=>{
+  const [name,lat,lon,zone]=place,now=Date.now(),of=d=>salah.timesOf(d,{lat,lon},zone,$("method").value);
+  const say=t=>new Intl.DateTimeFormat("en-US",{timeZone:zone,hour:"numeric",minute:"2-digit"}).format(t).replace(/\s?[AP]M/i,"");
+  let day=salah.dayOf(now,zone)-1,rows=of(day);
+  while(rows[4].at<=now)rows=of(++day);
+  const next=rows.findIndex(p=>p.at>now),coming=[...rows.slice(next),...of(day+1)].slice(0,3);
+  $("place").textContent=name;$("now").textContent=say(now);$("inline").textContent=coming[0].name+" "+say(coming[0].at);
+  $("rect").replaceChildren(...coming.map(p=>{const d=el("div","");d.append(el("span",p.name.toUpperCase()),el("span",say(p.at)));return d}));
+  $("list").replaceChildren(...rows.map((p,i)=>{const l=el("li",p.name);l.append(el("b",say(p.at)));if(i===next)l.className="on";return l}));
+  $("cplace").textContent=name;$("clist").replaceChildren(...[...$("list").children].map(l=>l.cloneNode(true)));
+  // the sun's altitude, one point every 10 minutes, centred on solar noon
+  const mid=rows[1].at,r=Math.PI/180,alt=t=>{const s=salah.sun(t),h=(((t%D)/36e5-12+s.eq)*15+lon)*r;return Math.asin(Math.sin(lat*r)*Math.sin(s.decl*r)+Math.cos(lat*r)*Math.cos(s.decl*r)*Math.cos(h))/r};
+  const x=t=>350+(t-mid)/D*690,y=a=>200-a*1.75;
+  let line="";for(let m=-720;m<=720;m+=10){const t=mid+m*6e4;line+=(line?"L":"M")+x(t).toFixed(1)+" "+y(alt(t)).toFixed(1)}
+  const sunNow=now>mid-D/2&&now<mid+D/2?`<circle cx="${x(now)}" cy="${y(alt(now))}" r="13" fill="#f2b632"/>`:"";
+  $("sky").innerHTML=`<defs><clipPath id="up"><rect width="700" height="200"/></clipPath></defs><path d="${line}L695 200L5 200Z" fill="var(--band)" clip-path="url(#up)"/><path d="M0 200H700" stroke="var(--soft)" stroke-width="1.5"/><path d="${line}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/>${sunNow}`+rows.map((p,i)=>{const X=x(p.at),Y=y(alt(p.at)),left=i<1,mid=i===1;return `<circle cx="${X}" cy="${Y}" r="${i===next?9:6}" fill="var(--green)" stroke="var(--bg)" stroke-width="3"/><text x="${mid?X:left?X-14:X+14}" y="${mid?Y-16:left?Y+5:i===4?Y+22:Y-9}" text-anchor="${mid?"middle":left?"end":"start"}">${p.name}</text>`}).join("");
+};
+$("city").onchange=()=>{place=CITIES[$("city").value];draw()};
+$("method").onchange=draw;
+$("loc").onclick=()=>{
+  $("msg").textContent="Finding your location…";
+  if(!navigator.geolocation){$("msg").textContent="This browser can't share a location. Pick a city instead.";return}
+  navigator.geolocation.getCurrentPosition(p=>{place=["your location",p.coords.latitude,p.coords.longitude,Intl.DateTimeFormat().resolvedOptions().timeZone];$("msg").textContent="Showing times for where you are. Your location stays in this browser.";draw()},()=>{$("msg").textContent="Location is off or was declined. Pick a city instead."},{timeout:1e4});
+};
+let prompt="";fetch("prompt.md").then(r=>r.ok?r.text():"").then(t=>prompt=t).catch(()=>{});
+$("copy").onclick=async()=>{
+  try{if(!prompt)throw 0;await navigator.clipboard.writeText(prompt);$("copy").textContent="Copied. Paste it into Claude"}
+  catch{location.href="prompt.md"}
+  setTimeout(()=>$("copy").textContent="Copy the prompt",4000);
+};
+draw();setInterval(draw,15000);
+}
+</script>
+</body>
+</html>
